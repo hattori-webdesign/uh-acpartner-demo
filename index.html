@@ -28,7 +28,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap">
   <!-- CSS・JSを更新したら ?v= の日付を変える（app/bootstrap.php の ASSET_VERSION も同じ値に） -->
-  <link rel="stylesheet" href="css/style.css?v=20261218-4">
+  <link rel="stylesheet" href="css/style.css?v=20261218-7">
+  <!-- JSが使える環境だけ、スクロール演出の「表示前」の状態にする（JSが無効でも内容は普通に見える） -->
+  <script>
+    document.documentElement.classList.add('js');
+    // 万一 main.js が読み込めなかったときは、3秒後に演出をやめて全部表示する
+    setTimeout(function () {
+      if (!document.documentElement.classList.contains('reveal-ready')) {
+        document.documentElement.classList.remove('js');
+      }
+    }, 3000);
+  </script>
 
   <!-- 構造化データ（会社とページの情報） -->
   <script type="application/ld+json">
@@ -132,7 +142,7 @@
     <!-- 実績・信頼 -->
     <section class="trust" aria-labelledby="trust-title">
       <div class="container">
-        <div class="trust__card">
+        <div class="trust__card u-reveal">
           <div class="color-bar color-bar--thin" aria-hidden="true"></div>
           <div class="trust__grid">
             <div class="trust__lead">
@@ -142,11 +152,11 @@
             <dl class="trust__stats">
               <div class="trust__stat">
                 <dt>注文住宅<br class="u-sp">累計引渡し棟数</dt>
-                <dd><span class="trust__num">52,403<small>棟</small></span><span class="trust__note">（設立～2026年3月31日）</span></dd>
+                <dd><span class="trust__num"><span class="js-count" data-count="52403">52,403</span><small>棟</small></span><span class="trust__note">（設立～2026年3月31日）</span></dd>
               </div>
               <div class="trust__stat">
                 <dt>住宅<br class="u-sp">フランチャイズ</dt>
-                <dd><span class="trust__num">31<small>年の実績</small></span><span class="trust__note">（2026年12月現在）</span></dd>
+                <dd><span class="trust__num"><span class="js-count" data-count="31">31</span><small>年の実績</small></span><span class="trust__note">（2026年12月現在）</span></dd>
               </div>
             </dl>
           </div>
@@ -161,22 +171,22 @@
     <!-- 課題 -->
     <section class="problem" aria-labelledby="problem-title">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head u-reveal">
           <p class="section-label">PROBLEM</p>
           <h2 id="problem-title" class="section-title">仕入れ原価に、<br class="u-sp">こんな課題を感じていませんか？</h2>
         </header>
         <ul class="problem__list">
-          <li class="problem__item"><svg class="icon" aria-hidden="true"><use href="#icon-checkbox"/></svg><span>資材・住宅設備の値上がりで<br class="u-pc">粗利益が圧迫されている</span></li>
-          <li class="problem__item"><svg class="icon" aria-hidden="true"><use href="#icon-checkbox"/></svg><span>今の仕入れ価格が<br class="u-pc">適正なのか分からない</span></li>
-          <li class="problem__item"><svg class="icon" aria-hidden="true"><use href="#icon-checkbox"/></svg><span>仕入れ先との価格交渉だけでは<br class="u-pc">限界を感じている</span></li>
-          <li class="problem__item"><svg class="icon" aria-hidden="true"><use href="#icon-checkbox"/></svg><span>仕入れ先が多く、<br class="u-pc">発注・管理に手間がかかっている</span></li>
+          <li class="problem__item u-reveal" style="--delay: 0.00s"><svg class="icon" aria-hidden="true"><use href="#icon-checkbox"/></svg><span>資材・住宅設備の値上がりで<br class="u-pc">粗利益が圧迫されている</span></li>
+          <li class="problem__item u-reveal" style="--delay: 0.08s"><svg class="icon" aria-hidden="true"><use href="#icon-checkbox"/></svg><span>今の仕入れ価格が<br class="u-pc">適正なのか分からない</span></li>
+          <li class="problem__item u-reveal" style="--delay: 0.16s"><svg class="icon" aria-hidden="true"><use href="#icon-checkbox"/></svg><span>仕入れ先との価格交渉だけでは<br class="u-pc">限界を感じている</span></li>
+          <li class="problem__item u-reveal" style="--delay: 0.24s"><svg class="icon" aria-hidden="true"><use href="#icon-checkbox"/></svg><span>仕入れ先が多く、<br class="u-pc">発注・管理に手間がかかっている</span></li>
         </ul>
       </div>
     </section>
 
     <section class="bridge" aria-label="課題のまとめ">
       <div class="container">
-        <p class="bridge__text">そのお悩み、<br class="u-sp">仕入れの仕組みを見直すことで<br>改善できるかもしれません。</p>
+        <p class="bridge__text u-reveal">そのお悩み、<br class="u-sp">仕入れの仕組みを見直すことで<br>改善できるかもしれません。</p>
       </div>
     </section>
 
@@ -184,12 +194,12 @@
     <section class="solution" aria-labelledby="solution-title">
       <div class="solution__bg" aria-hidden="true"></div>
       <div class="container">
-        <header class="section-head">
+        <header class="section-head u-reveal">
           <p class="section-label">SOLUTION</p>
           <h2 id="solution-title" class="section-title">仕入れの見直しで、<br class="u-sp">コスト削減と業務効率化を。</h2>
         </header>
 
-        <div class="point">
+        <div class="point u-reveal">
           <div class="point__photo point__photo--red">
             <img src="images/point01.jpg" alt="明るいダイニングキッチンの内観" width="1064" height="601" loading="lazy">
           </div>
@@ -200,7 +210,7 @@
           </div>
         </div>
 
-        <div class="point point--reverse">
+        <div class="point point--reverse u-reveal">
           <div class="point__photo point__photo--gray">
             <img src="images/point02.jpg" alt="ノートパソコンと書類が置かれたデスク" width="1064" height="608" loading="lazy">
           </div>
@@ -211,7 +221,7 @@
           </div>
         </div>
 
-        <div class="point">
+        <div class="point u-reveal">
           <div class="point__photo point__photo--red">
             <img src="images/point03.jpg" alt="資料を見ながら打ち合わせする手元" width="1064" height="709" loading="lazy">
           </div>
@@ -227,28 +237,28 @@
     <!-- 対象商材 -->
     <section class="products" aria-labelledby="products-title">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head u-reveal">
           <p class="section-label">PRODUCTS</p>
           <h2 id="products-title" class="section-title">住宅づくりに必要な<br class="u-sp">建材・設備を、まとめて。</h2>
         </header>
         <ul class="products__list">
-          <li class="products__item"><svg class="icon" aria-hidden="true"><use href="#icon-bath"/></svg>ユニットバス</li>
-          <li class="products__item"><svg class="icon" aria-hidden="true"><use href="#icon-kitchen"/></svg>システムキッチン</li>
-          <li class="products__item"><svg class="icon" aria-hidden="true"><use href="#icon-toilet"/></svg>トイレ</li>
-          <li class="products__item"><svg class="icon" aria-hidden="true"><use href="#icon-washbasin"/></svg>洗面化粧台</li>
-          <li class="products__item"><svg class="icon" aria-hidden="true"><use href="#icon-water-heater"/></svg>給湯器</li>
-          <li class="products__item"><svg class="icon" aria-hidden="true"><use href="#icon-window"/></svg>サッシ・窓</li>
-          <li class="products__item"><svg class="icon" aria-hidden="true"><use href="#icon-flooring"/></svg>フローリング</li>
-          <li class="products__item"><svg class="icon" aria-hidden="true"><use href="#icon-siding"/></svg>外壁材</li>
+          <li class="products__item u-reveal" style="--delay: 0.00s"><svg class="icon" aria-hidden="true"><use href="#icon-bath"/></svg>ユニットバス</li>
+          <li class="products__item u-reveal" style="--delay: 0.05s"><svg class="icon" aria-hidden="true"><use href="#icon-kitchen"/></svg>システムキッチン</li>
+          <li class="products__item u-reveal" style="--delay: 0.10s"><svg class="icon" aria-hidden="true"><use href="#icon-toilet"/></svg>トイレ</li>
+          <li class="products__item u-reveal" style="--delay: 0.15s"><svg class="icon" aria-hidden="true"><use href="#icon-washbasin"/></svg>洗面化粧台</li>
+          <li class="products__item u-reveal" style="--delay: 0.20s"><svg class="icon" aria-hidden="true"><use href="#icon-water-heater"/></svg>給湯器</li>
+          <li class="products__item u-reveal" style="--delay: 0.25s"><svg class="icon" aria-hidden="true"><use href="#icon-window"/></svg>サッシ・窓</li>
+          <li class="products__item u-reveal" style="--delay: 0.30s"><svg class="icon" aria-hidden="true"><use href="#icon-flooring"/></svg>フローリング</li>
+          <li class="products__item u-reveal" style="--delay: 0.35s"><svg class="icon" aria-hidden="true"><use href="#icon-siding"/></svg>外壁材</li>
         </ul>
         <div class="products__cards">
-          <div class="price-card">
+          <div class="price-card u-reveal">
             <p class="price-card__tag">仕入れ価格の一例</p>
             <p class="price-card__name">ユニットバス1616サイズ</p>
             <p class="price-card__price"><span class="price-card__amount">約261,500<small>円（税別）～</small></span><span class="price-card__cond">材工・配送費込</span></p>
             <p class="price-card__note">※仕入れ条件・地域により異なります</p>
           </div>
-          <div class="doc-card">
+          <div class="doc-card u-reveal" style="--delay: .1s">
             <div class="doc-mock" aria-hidden="true">
               <span class="doc-mock__bar"></span>
               <span class="doc-mock__label">PROPOSAL</span>
@@ -271,7 +281,7 @@
     <!-- 中間CTA -->
     <section class="cta-band" aria-label="資料請求・お問い合わせ（ページ中ほど）">
       <div class="container">
-        <div class="cta-pair cta-pair--dark">
+        <div class="cta-pair cta-pair--dark u-reveal">
           <div class="cta-pair__item">
             <p class="cta-pair__label">まずは資料で確認したい方</p>
             <a class="btn btn--primary btn--lg" href="request/" data-cta="middle_request">無料で資料請求する<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
@@ -287,22 +297,22 @@
     <!-- ご相談の流れ -->
     <section class="steps" aria-labelledby="steps-title">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head u-reveal">
           <p class="section-label">CONSULTATION</p>
           <h2 id="steps-title" class="section-title">まずは、<br class="u-sp">今の仕入れ条件を<br class="u-sp">比較することから。</h2>
         </header>
         <ol class="steps__list">
-          <li class="steps__item">
+          <li class="steps__item u-reveal" style="--delay: 0.00s">
             <p class="steps__num">STEP<span>01</span></p>
             <svg class="icon steps__icon" aria-hidden="true"><use href="#icon-chat"/></svg>
             <p class="steps__text">現在の仕入れ状況を<br class="u-lg">ヒアリング</p>
           </li>
-          <li class="steps__item">
+          <li class="steps__item u-reveal" style="--delay: 0.12s">
             <p class="steps__num">STEP<span>02</span></p>
             <svg class="icon steps__icon" aria-hidden="true"><use href="#icon-box"/></svg>
             <p class="steps__text">対象商材を<br class="u-lg">確認</p>
           </li>
-          <li class="steps__item">
+          <li class="steps__item u-reveal" style="--delay: 0.24s">
             <p class="steps__num">STEP<span>03</span></p>
             <svg class="icon steps__icon" aria-hidden="true"><use href="#icon-search"/></svg>
             <p class="steps__text">見直しの可能性を<br class="u-lg">確認</p>
@@ -316,19 +326,19 @@
       <img class="banner__bg" src="images/banner.jpg" alt="" width="1200" height="800" loading="lazy">
       <div class="banner__slant" aria-hidden="true"></div>
       <div class="container">
-        <p class="banner__text">飯田グループの<br class="u-sp">スケールメリットと<br>フランチャイズ事業で培った<br class="u-sp">資材調達ネットワークを、<br><span class="banner__em">住宅会社へ。</span></p>
+        <p class="banner__text u-reveal">飯田グループの<br class="u-sp">スケールメリットと<br>フランチャイズ事業で培った<br class="u-sp">資材調達ネットワークを、<br><span class="banner__em">住宅会社へ。</span></p>
       </div>
     </section>
 
     <!-- 資料請求・お問い合わせ -->
     <section class="contact" aria-labelledby="contact-title" data-hide-fixed-cta>
       <div class="container">
-        <header class="section-head">
+        <header class="section-head u-reveal">
           <p class="section-label">CONTACT</p>
           <h2 id="contact-title" class="section-title">自社の仕入れに、<br class="u-sp">改善の余地があるか<br>確かめてみませんか？</h2>
         </header>
         <div class="contact__cards">
-          <div class="contact-card contact-card--primary">
+          <div class="contact-card contact-card--primary u-reveal">
             <div class="contact-card__head">
               <div class="doc-mock doc-mock--sm" aria-hidden="true">
                 <span class="doc-mock__bar"></span>
@@ -342,7 +352,7 @@
             </div>
             <a class="btn btn--primary" href="request/" data-cta="bottom_request">無料で資料請求する<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
           </div>
-          <div class="contact-card">
+          <div class="contact-card u-reveal" style="--delay: .1s">
             <div class="contact-card__head">
               <div class="contact-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-chat"/></svg></div>
               <div class="contact-card__body">
@@ -374,11 +384,11 @@
   <!-- 追従CTA（js/main.js で表示を制御） -->
   <nav class="fixed-cta" aria-label="資料請求・お問い合わせ（画面下に固定）">
     <div class="fixed-cta__inner">
-      <a class="btn btn--primary btn--sm" href="request/" data-cta="fixed_request">無料で資料請求<span class="u-pc">する</span></a>
+      <a class="btn btn--primary btn--sm" href="request/" data-cta="fixed_request"><span>無料で資料請求<span class="u-pc">する</span></span></a>
       <a class="btn btn--secondary btn--sm" href="contact/" data-cta="fixed_contact">お問い合わせ</a>
     </div>
   </nav>
 
-  <script src="js/main.js?v=20261218-4" defer></script>
+  <script src="js/main.js?v=20261218-7" defer></script>
 </body>
 </html>
