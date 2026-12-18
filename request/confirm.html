@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>資料請求（入力内容の確認）｜建材・住宅設備の仕入れ見直し｜ユニバーサルホーム</title>
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/form.css">
+<style>.demo-note{position:sticky;top:0;z-index:50;padding:8px 16px;background:#fff3cd;color:#5c4400;font-size:13px;font-weight:700;text-align:center;line-height:1.6}.demo-note a{color:#5c4400}</style>
+</head>
+<body class="form-page">
+  <div class="demo-note">確認用のデモです。フォームは画面の流れだけ確認でき、送信してもメールは届きません。</div>
+  <header class="site-header site-header--form">
+    <div class="form-container site-header__inner">
+      <a href="../index.html" class="site-header__logo">
+        <img src="../images/logo.png" alt="飯田グループホールディングス Universal Home" width="420" height="76">
+      </a>
+    </div>
+  </header>
+  <div class="color-bar color-bar--thin" aria-hidden="true"></div>
+  <main class="form-main">
+    <div class="form-container">
+      <header class="form-head">
+        <p class="section-label">DOCUMENT REQUEST</p>
+        <h1 class="form-head__title">入力内容のご確認</h1>
+        <p class="form-head__lead">以下の内容でよろしければ「送信する」を押してください。</p>
+      </header>
+
+      <ol class="form-steps" aria-label="お手続きの流れ">
+        <li class="form-steps__item is-done">1 入力</li>
+        <li class="form-steps__item is-current" aria-current="step">2 確認</li>
+        <li class="form-steps__item">3 完了</li>
+      </ol>
+
+
+      <form class="form-card js-form" action="thanks.html" method="get">
+        <!-- 押したボタン（送信する／修正する）の値を js/form.js がここに入れる -->
+        <input type="hidden" value="" class="js-action">
+        <input type="hidden" value="" class="js-recaptcha-token">
+        <input type="hidden" value="1">
+        <input type="hidden" value="fe89ed24d7ad88eafbc8a18a4818f67a147164ac9572a876f0e9de65795a5e71">
+        <input type="hidden" value="" class="js-traffic">
+        <div class="form-honeypot" aria-hidden="true">
+          <label>この欄は入力しないでください<input type="text" value="" tabindex="-1" autocomplete="new-password"></label>
+        </div>
+
+        <dl class="confirm-list">
+          <div class="confirm-list__row">
+            <dt>会社名</dt>
+            <dd>株式会社サンプルホーム</dd>
+          </div>
+          <div class="confirm-list__row">
+            <dt>部署名・役職</dt>
+            <dd>購買部</dd>
+          </div>
+          <div class="confirm-list__row">
+            <dt>ご担当者名</dt>
+            <dd>山田 太郎</dd>
+          </div>
+          <div class="confirm-list__row">
+            <dt>メールアドレス</dt>
+            <dd>yamada@example.co.jp</dd>
+          </div>
+          <div class="confirm-list__row">
+            <dt>電話番号</dt>
+            <dd>03-1234-5678</dd>
+          </div>
+          <div class="confirm-list__row">
+            <dt>所在地（都道府県）</dt>
+            <dd>埼玉県</dd>
+          </div>
+          <div class="confirm-list__row">
+            <dt>市区町村</dt>
+            <dd>さいたま市</dd>
+          </div>
+          <div class="confirm-list__row">
+            <dt>プライバシーポリシー</dt>
+            <dd>同意する</dd>
+          </div>
+        </dl>
+
+        <!-- 送信する値（修正・送信のどちらでもサーバー側で再チェックする） -->
+        <input type="hidden" value="株式会社サンプルホーム">
+        <input type="hidden" value="購買部">
+        <input type="hidden" value="山田 太郎">
+        <input type="hidden" value="yamada@example.co.jp">
+        <input type="hidden" value="03-1234-5678">
+        <input type="hidden" value="埼玉県">
+        <input type="hidden" value="さいたま市">
+
+        <!-- HTML上は「送信する」を先に置く（SPで上に表示され、タブ移動の順番とそろう。PCは CSS で左右を入れ替え） -->
+        <div class="form-actions">
+          <button type="submit" value="send" class="btn btn--primary form-actions__send">送信する</button>
+          <button type="submit" value="back" formaction="index.html" class="btn btn--outline form-actions__back">修正する</button>
+        </div>
+        <p class="u-visually-hidden js-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'form_step', form_type: "request", form_step: "confirm" });
+  </script>
+  <footer class="form-footer">
+    <small>© Universal Home Inc.</small>
+  </footer>
+  <script src="../js/form.js" defer></script>
+</body>
+</html>

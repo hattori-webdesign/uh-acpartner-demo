@@ -1,0 +1,230 @@
+@charset "UTF-8";
+/* =========================================================
+   フォーム画面（入力・確認・完了）と 404 ページのスタイル
+   style.css の変数・ボタン・ヘッダー・資料の表紙イメージを使う
+   ---------------------------------------------------------
+   目次
+   1. ページの枠
+   2. 見出し・進行表示・エラーのまとめ
+   3. 入力画面
+   4. 確認画面
+   5. 完了画面
+   6. SP
+   ========================================================= */
+
+/* ---------- 1. ページの枠 ---------- */
+.form-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;          /* 内容が短くてもフッターを画面下に置く */
+  background: var(--color-bg-gray);
+}
+.form-container {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.site-header--form .site-header__inner { height: 64px; }
+.site-header--form .site-header__logo img { height: 28px; }
+
+.form-main { flex: 1; padding: 48px 0 80px; }
+.form-main .form-container { display: flex; flex-direction: column; gap: 32px; }
+
+.form-footer {
+  padding: 20px 16px;
+  background: #fff;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-note);
+}
+
+/* ---------- 2. 見出し・進行表示・エラーのまとめ ---------- */
+.form-head { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.form-head .section-label { font-size: 12px; }
+.form-head__title { font-size: 28px; font-weight: 900; line-height: 1.5; }
+.form-head__lead { font-size: 14px; color: var(--color-gray); }
+.form-head--done { gap: 12px; }
+.form-head--done .form-head__lead { font-size: 15px; color: var(--color-text-sub); }
+.form-head__icon {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: var(--color-red);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.form-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.form-steps__item {
+  padding: 10px 4px;
+  background: #fff;
+  color: var(--color-placeholder);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.form-steps__item.is-done { background: var(--color-border); color: var(--color-gray); }
+.form-steps__item.is-current { background: var(--color-red); color: #fff; }
+
+.form-alert {
+  padding: 20px 24px;
+  background: #fff;
+  border: 2px solid var(--color-red);
+  border-radius: var(--radius-lg);
+}
+.form-alert:focus { outline: none; }
+.form-alert__title { font-weight: 700; color: var(--color-red); }
+.form-alert__list { margin-top: 8px; padding-left: 1.2em; list-style: disc; font-size: 14px; }
+.form-alert__list a { color: var(--color-red); }
+
+/* 送信中・送信できなかったときのお知らせ（js/form.js が表示） */
+.form-status { padding-top: 16px; font-size: 14px; font-weight: 700; color: var(--color-red); text-align: center; }
+
+/* ---------- 3. 入力画面 ---------- */
+.form-card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 40px 40px;
+  background: #fff;
+  border-radius: var(--radius-lg);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.form-row--align-top { align-items: start; }
+.form-row--align-top .form-row__label { padding-top: 12px; }
+.form-row__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.form-tag {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 2px;
+  background: var(--color-red);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.form-tag--optional { background: var(--color-gray-light); color: var(--color-text); }
+
+.form-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius);
+  background: var(--color-bg-light);
+  font: inherit;
+  font-size: 16px;            /* 16px未満だとiPhoneで入力時に拡大されるため */
+  color: var(--color-text);
+}
+.form-input::placeholder { color: var(--color-placeholder); }
+.form-input:focus { border-color: var(--color-gray); background: #fff; outline: 2px solid var(--color-red); outline-offset: 0; }
+.form-input.is-error { border-color: var(--color-red); background: var(--color-red-bg); }
+.form-input.is-error:focus { outline-offset: 2px; }   /* 赤い枠とフォーカス枠を見分けられるように */
+.form-input--textarea { height: 160px; padding: 12px 14px; resize: vertical; }
+select.form-input { cursor: pointer; }
+
+.form-error { margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--color-red); }
+
+.form-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.form-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border-input);
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.form-chip:has(input:checked) { border-color: var(--color-red); background: var(--color-red-tint); }
+.form-chip input { accent-color: var(--color-red); }
+
+/* ロボット対策用の入力欄は画面外へ */
+.form-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.form-submit { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-top: 32px; }
+.form-agree { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.form-agree__text { font-size: 13px; color: var(--color-text-sub); }
+.form-agree__check { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.form-agree__check input { width: 20px; height: 20px; accent-color: var(--color-red); }
+.form-submit__btn { max-width: 360px; }
+
+/* ---------- 4. 確認画面 ---------- */
+.confirm-list__row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.confirm-list dt { font-size: 15px; font-weight: 700; color: var(--color-gray); }
+.confirm-list dd { font-size: 16px; font-weight: 500; }
+
+/* HTMLは「送信する → 修正する」の順。PCは左右を入れ替えて「修正する｜送信する」に見せる */
+.form-actions { display: flex; flex-direction: row-reverse; justify-content: center; gap: 16px; padding-top: 36px; }
+.form-actions__back { max-width: 240px; }
+.form-actions__send { max-width: 360px; }
+
+/* ---------- 5. 完了画面 ---------- */
+.download-card {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: 40px;
+  background: #fff;
+  border-top: 6px solid var(--color-red);
+  border-radius: var(--radius-lg);
+}
+.download-card__body { display: flex; flex-direction: column; gap: 16px; }
+.download-card__title { font-size: 20px; font-weight: 900; line-height: 1.5; }
+.download-card__meta { font-size: 14px; color: var(--color-gray); }
+.download-card__btn { max-width: 360px; }
+
+.next-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 32px 16px;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+.next-card__text { font-size: 16px; font-weight: 700; }
+.next-card__btn { max-width: 320px; min-height: 52px; font-size: 16px; }
+.next-card__link { font-size: 14px; }
+
+/* ---------- 6. SP ---------- */
+@media (max-width: 767px) {
+  .form-main { padding: 32px 0 56px; }
+  .form-main .form-container { gap: 24px; }
+  .form-head__title { font-size: 22px; }
+  .form-steps__item { font-size: 13px; }
+  .form-card { padding: 4px 20px 28px; }
+  .form-row,
+  .confirm-list__row { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px 0; }
+  .confirm-list__row { gap: 2px; }
+  .form-row--align-top .form-row__label { padding-top: 0; }
+  .form-actions { flex-direction: column; align-items: stretch; }
+  .form-actions__back,
+  .form-actions__send { max-width: none; }
+  .download-card { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 24px; padding: 28px 20px; text-align: center; }
+  .download-card__body { align-items: center; }
+  .download-card__btn { width: 100%; }
+  .download-card .doc-mock--lg { --doc-w: 150px; --doc-h: 200px; }
+}
