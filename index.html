@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap">
   <!-- CSS・JSを更新したら ?v= の日付を変える（app/bootstrap.php の ASSET_VERSION も同じ値に） -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261218-4">
 
   <!-- 構造化データ（会社とページの情報） -->
   <script type="application/ld+json">
@@ -66,10 +66,10 @@
   <!-- Google Tag Manager：公開前に GTM-XXXXXXX を差し替えて、コメントを外す（app/config.php の gtm_id と同じID）
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
   -->
-<style>.demo-note{position:sticky;top:0;z-index:50;padding:8px 16px;background:#fff3cd;color:#5c4400;font-size:13px;font-weight:700;text-align:center;line-height:1.6}.demo-note a{color:#5c4400}</style>
+<style>.demo-note{padding:8px 16px;background:#fff3cd;color:#5c4400;font-size:13px;font-weight:700;text-align:center;line-height:1.6}[id^="field-"]{scroll-margin-top:80px}</style>
 </head>
 <body>
-  <div class="demo-note">確認用のデモです。フォームは画面の流れだけ確認でき、送信してもメールは届きません。</div>
+  <div class="demo-note">確認用のデモです（この黄色い帯は本番には表示されません）。入力内容はこのブラウザの中だけで使い、送信してもメールは届きません。</div>
   <!-- Google Tag Manager (noscript)
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   -->
@@ -94,7 +94,7 @@
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <a href="index.html" class="site-header__logo">
+      <a href="./" class="site-header__logo">
         <img src="images/logo.png" alt="飯田グループホールディングス Universal Home" width="420" height="76">
       </a>
     </div>
@@ -112,11 +112,11 @@
           <div class="cta-pair fv__cta u-fade-up" style="--delay: .3s" data-hide-fixed-cta>
             <div class="cta-pair__item">
               <p class="cta-pair__label">＼ まずは資料で確認したい方 ／</p>
-              <a class="btn btn--primary" href="request/index.html" data-cta="fv_request">無料で資料請求する<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
+              <a class="btn btn--primary" href="request/" data-cta="fv_request">無料で資料請求する<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
             </div>
             <div class="cta-pair__item">
               <p class="cta-pair__label">＼ 具体的に相談したい方 ／</p>
-              <a class="btn btn--secondary" href="contact/index.html" data-cta="fv_contact">お問い合わせ<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
+              <a class="btn btn--secondary" href="contact/" data-cta="fv_contact">お問い合わせ<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
             </div>
           </div>
         </div>
@@ -274,11 +274,11 @@
         <div class="cta-pair cta-pair--dark">
           <div class="cta-pair__item">
             <p class="cta-pair__label">まずは資料で確認したい方</p>
-            <a class="btn btn--primary btn--lg" href="request/index.html" data-cta="middle_request">無料で資料請求する<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
+            <a class="btn btn--primary btn--lg" href="request/" data-cta="middle_request">無料で資料請求する<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
           </div>
           <div class="cta-pair__item">
             <p class="cta-pair__label">具体的に相談したい方</p>
-            <a class="btn btn--white btn--lg" href="contact/index.html" data-cta="middle_contact">お問い合わせ<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
+            <a class="btn btn--white btn--lg" href="contact/" data-cta="middle_contact">お問い合わせ<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
           </div>
         </div>
       </div>
@@ -340,7 +340,7 @@
                 <p class="contact-card__text">まずは資料で確認したい方へ。フォーム送信後、すぐに資料をダウンロードいただけます。</p>
               </div>
             </div>
-            <a class="btn btn--primary" href="request/index.html" data-cta="bottom_request">無料で資料請求する<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
+            <a class="btn btn--primary" href="request/" data-cta="bottom_request">無料で資料請求する<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
           </div>
           <div class="contact-card">
             <div class="contact-card__head">
@@ -350,7 +350,7 @@
                 <p class="contact-card__text">仕入れ条件の比較など、<br class="u-sp">具体的にご相談したい方へ。担当者よりご連絡いたします。</p>
               </div>
             </div>
-            <a class="btn btn--secondary" href="contact/index.html" data-cta="bottom_contact">お問い合わせ<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
+            <a class="btn btn--secondary" href="contact/" data-cta="bottom_contact">お問い合わせ<svg class="btn__icon" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
           </div>
         </div>
       </div>
@@ -374,11 +374,11 @@
   <!-- 追従CTA（js/main.js で表示を制御） -->
   <nav class="fixed-cta" aria-label="資料請求・お問い合わせ（画面下に固定）">
     <div class="fixed-cta__inner">
-      <a class="btn btn--primary btn--sm" href="request/index.html" data-cta="fixed_request">無料で資料請求<span class="u-pc">する</span></a>
-      <a class="btn btn--secondary btn--sm" href="contact/index.html" data-cta="fixed_contact">お問い合わせ</a>
+      <a class="btn btn--primary btn--sm" href="request/" data-cta="fixed_request">無料で資料請求<span class="u-pc">する</span></a>
+      <a class="btn btn--secondary btn--sm" href="contact/" data-cta="fixed_contact">お問い合わせ</a>
     </div>
   </nav>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20261218-4" defer></script>
 </body>
 </html>

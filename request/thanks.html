@@ -10,24 +10,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/form.css">
-<style>.demo-note{position:sticky;top:0;z-index:50;padding:8px 16px;background:#fff3cd;color:#5c4400;font-size:13px;font-weight:700;text-align:center;line-height:1.6}.demo-note a{color:#5c4400}</style>
+  <link rel="stylesheet" href="../css/style.css?v=20261218-4">
+  <link rel="stylesheet" href="../css/form.css?v=20261218-4">
+<style>.demo-note{position:sticky;top:0;z-index:50;padding:8px 16px;background:#fff3cd;color:#5c4400;font-size:13px;font-weight:700;text-align:center;line-height:1.6}[id^="field-"]{scroll-margin-top:80px}</style>
 </head>
-<body class="form-page">
-  <div class="demo-note">確認用のデモです。フォームは画面の流れだけ確認でき、送信してもメールは届きません。</div>
+<body class="form-page" data-demo-page="thanks" data-demo-form="request">
+  <div class="demo-note">確認用のデモです（この黄色い帯は本番には表示されません）。入力内容はこのブラウザの中だけで使い、送信してもメールは届きません。</div>
   <header class="site-header site-header--form">
     <div class="form-container site-header__inner">
-      <a href="../index.html" class="site-header__logo">
+      <a href="../" class="site-header__logo">
         <img src="../images/logo.png" alt="飯田グループホールディングス Universal Home" width="420" height="76">
       </a>
     </div>
   </header>
   <div class="color-bar color-bar--thin" aria-hidden="true"></div>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: 'form_complete', form_type: "request", conversion_id: "261218-DD1C9DFC" });
-  </script>
   <main class="form-main">
     <div class="form-container">
       <ol class="form-steps" aria-label="お手続きの流れ">
@@ -60,14 +56,15 @@
 
       <section class="next-card" aria-labelledby="next-title">
         <h2 id="next-title" class="next-card__text">自社の場合はどうなるか、具体的に相談したい方はこちら</h2>
-        <a class="btn btn--secondary next-card__btn" href="../contact/index.html" data-cta="thanks_contact">お問い合わせ</a>
-        <a class="next-card__link" href="../index.html">ページトップへ戻る</a>
+        <a class="btn btn--secondary next-card__btn" href="../contact/" data-cta="thanks_contact">お問い合わせ</a>
+        <a class="next-card__link" href="../">ページトップへ戻る</a>
       </section>
     </div>
   </main>
   <footer class="form-footer">
     <small>© Universal Home Inc.</small>
   </footer>
-  <script src="../js/form.js" defer></script>
+  <script src="../js/form.js?v=20261218-4" defer></script>
+  <script src="../js/demo.js?v=20261218-4" defer></script>
 </body>
 </html>

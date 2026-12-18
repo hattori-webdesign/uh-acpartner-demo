@@ -10,15 +10,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/form.css">
-<style>.demo-note{position:sticky;top:0;z-index:50;padding:8px 16px;background:#fff3cd;color:#5c4400;font-size:13px;font-weight:700;text-align:center;line-height:1.6}.demo-note a{color:#5c4400}</style>
+  <link rel="stylesheet" href="../css/style.css?v=20261218-4">
+  <link rel="stylesheet" href="../css/form.css?v=20261218-4">
+<style>.demo-note{position:sticky;top:0;z-index:50;padding:8px 16px;background:#fff3cd;color:#5c4400;font-size:13px;font-weight:700;text-align:center;line-height:1.6}[id^="field-"]{scroll-margin-top:80px}</style>
 </head>
-<body class="form-page">
-  <div class="demo-note">確認用のデモです。フォームは画面の流れだけ確認でき、送信してもメールは届きません。 <a href="error.html">入力エラーの表示例</a></div>
+<body class="form-page" data-demo-page="input" data-demo-form="request">
+  <div class="demo-note">確認用のデモです（この黄色い帯は本番には表示されません）。入力内容はこのブラウザの中だけで使い、送信してもメールは届きません。</div>
   <header class="site-header site-header--form">
     <div class="form-container site-header__inner">
-      <a href="../index.html" class="site-header__logo">
+      <a href="../" class="site-header__logo">
         <img src="../images/logo.png" alt="飯田グループホールディングス Universal Home" width="420" height="76">
       </a>
     </div>
@@ -40,18 +40,12 @@
 
 
       <!-- 入力チェックはサーバー側で行い、エラーはまとめて表示する（ブラウザ標準の吹き出しは使わない） -->
-      <form class="form-card js-form" action="confirm.html" method="get" novalidate>
-        <input type="hidden" value="confirm">
-        <input type="hidden" value="fe89ed24d7ad88eafbc8a18a4818f67a147164ac9572a876f0e9de65795a5e71">
-        <input type="hidden" value="" class="js-traffic">
-        <div class="form-honeypot" aria-hidden="true">
-          <label>この欄は入力しないでください<input type="text" value="" tabindex="-1" autocomplete="new-password"></label>
-        </div>
+      <form class="form-card js-form" action="./" method="get" novalidate>
 
         <div class="form-row">
           <label class="form-row__label" for="field-company">会社名<span class="form-tag">必須</span></label>
           <div class="form-row__field">
-            <input class="form-input" id="field-company" type="text" value="" placeholder="例）株式会社〇〇ホーム" autocomplete="organization" maxlength="100">
+            <input class="form-input" id="field-company" type="text" value="" placeholder="例）株式会社〇〇ホーム" autocomplete="organization" required maxlength="100">
           </div>
         </div>
         <div class="form-row">
@@ -63,19 +57,19 @@
         <div class="form-row">
           <label class="form-row__label" for="field-name">ご担当者名<span class="form-tag">必須</span></label>
           <div class="form-row__field">
-            <input class="form-input" id="field-name" type="text" value="" placeholder="例）山田 太郎" autocomplete="name" maxlength="50">
+            <input class="form-input" id="field-name" type="text" value="" placeholder="例）山田 太郎" autocomplete="name" required maxlength="50">
           </div>
         </div>
         <div class="form-row">
           <label class="form-row__label" for="field-email">メールアドレス<span class="form-tag">必須</span></label>
           <div class="form-row__field">
-            <input class="form-input" id="field-email" type="email" value="" placeholder="例）info@example.co.jp" autocomplete="email" maxlength="254">
+            <input class="form-input" id="field-email" type="email" value="" placeholder="例）info@example.co.jp" autocomplete="email" required maxlength="254">
           </div>
         </div>
         <div class="form-row">
           <label class="form-row__label" for="field-tel">電話番号<span class="form-tag">必須</span></label>
           <div class="form-row__field">
-            <input class="form-input" id="field-tel" type="tel" value="" placeholder="例）03-1234-5678" autocomplete="tel" inputmode="tel" maxlength="20">
+            <input class="form-input" id="field-tel" type="tel" value="" placeholder="例）03-1234-5678" autocomplete="tel" inputmode="tel" required maxlength="20">
           </div>
         </div>
         <div class="form-row">
@@ -144,7 +138,7 @@
           <div class="form-agree">
             <p class="form-agree__text"><a href="https://www.universalhome.co.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー（新しいタブで開きます）</a>をお読みのうえ、同意される場合はチェックしてください。</p>
             <label class="form-agree__check">
-              <input type="checkbox" id="field-agree" value="1">
+              <input type="checkbox" id="field-agree" value="1" required>
               <span>プライバシーポリシーに同意する</span>
             </label>
           </div>
@@ -153,13 +147,9 @@
       </form>
     </div>
   </main>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: 'form_step', form_type: "request", form_step: "input" });
-  </script>
   <footer class="form-footer">
     <small>© Universal Home Inc.</small>
   </footer>
-  <script src="../js/form.js" defer></script>
+  <script src="../js/demo.js?v=20261218-4" defer></script>
 </body>
 </html>
